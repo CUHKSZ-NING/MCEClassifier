@@ -217,12 +217,7 @@ class MCEClassifier(BaseEstimator):
                     score = score_temp
 
     def predict(self, X):
-        label_pred = self.predict(X)
-        label_pred[np.where(label_pred >= 0.5)] = 1
-        label_pred[np.where(label_pred < 0.5)] = 0
-        label_pred.astype(int)
-        
-        return label_pred
+        return (self.predict_proba(X) >= 0.5).astype(int)
 
     def predict_proba(self, X):
         n_instances = len(X)
